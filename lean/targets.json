@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062407-DF42-PrimePowerFrobeniusCongruenceForIntegralPowerSeries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every $F\\in\\mathbb Z[[x]]$, prime $p$, $r\\ge1$ and $k\\ge0$, $F(x)^{p^rk}\\equiv F(x^p)^{p^{r-1}k}\\pmod{p^r}$, meaning every coefficient of the difference is divisible by $p^r$. For $k>0$ the modulus can be strengthened to $p^{r+v_p(k)}$, where $v_p$ is the $p$-adic valuation.",
+          "title": "Prime-power Frobenius congruence for integral power series",
+          "value": "It extends the Frobenius congruence, which states that modulo a prime a series raised to that prime agrees with the series evaluated at the variable raised to that prime and which underlies Hanna's mod 3 conjecture, to arbitrary integral series and prime powers.\n\nStarting from the Frobenius congruence modulo the prime, one repeatedly uses the lifting step, stating that two series congruent modulo some power of the prime have their powers with exponent the prime congruent modulo the next higher power of the prime, to raise the exponent of the modulus, and the additional factor in the modulus, the power of the prime given by the valuation of the exponent multiplier at that prime, comes from writing the exponent multiplier as a power of the prime times a unit."
+        },
+        "zh": {
+          "statement": "对每个 $F\\in\\mathbb Z[[x]]$、素数 $p$、$r\\ge1$ 与 $k\\ge0$，有 $F(x)^{p^rk}\\equiv F(x^p)^{p^{r-1}k}\\pmod{p^r}$，即差的每个系数都可被 $p^r$ 整除。当 $k>0$ 时模数可加强为 $p^{r+v_p(k)}$，其中 $v_p$ 为 $p$-进赋值。",
+          "title": "整系数幂级数的素数幂 Frobenius 同余",
+          "value": "它把支撑 Hanna 模 3 猜想的 Frobenius 同余（模一个素数时，级数的该素数次幂等于把变量的该素数次幂代入级数）推广到任意整系数级数与素数幂。\n\n从模该素数的 Frobenius 同余出发，反复使用提升步骤（若两个级数模该素数的某次幂同余，则它们的该素数次幂模高一次的素数幂同余）提高模的幂次；模数中额外的因子，即以指数乘数在该素数处的赋值为次数的素数幂，来自把指数乘数写成该素数的幂乘以单位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 324–328",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang give an elementary proof, described as a standard consequence of Pomerat–Straub (2024), Lemma 2.1 and equation (7).",
+        "revision": "8220eb8703550b317c4fa6f54bfd672fecb4437b",
+        "sha256": "a0fbd358ceceba57e1027f809cacd5f72809386866de4a8f4dd6daa4d6a1e1d6"
+      },
+      "state": "preparing",
+      "target_digest": "337da98057a2219a448723c2e85348e6a4fec1d2bfd56c75f33c25e209bb3e97"
+    }
+  }
 }
