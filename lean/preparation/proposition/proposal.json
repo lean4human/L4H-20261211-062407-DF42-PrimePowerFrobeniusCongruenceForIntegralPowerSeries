@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $F\\in\\mathbb Z[[x]]$, prime $p$, $r\\ge1$ and $k\\ge0$, $F(x)^{p^rk}\\equiv F(x^p)^{p^{r-1}k}\\pmod{p^r}$, meaning every coefficient of the difference is divisible by $p^r$. For $k>0$ the modulus can be strengthened to $p^{r+v_p(k)}$, where $v_p$ is the $p$-adic valuation.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen PowerSeries\n\n-- Composition F(G) of formal power series, used only for inner series G whose\n-- x^0 coefficient is zero (here G = x^p). Then [x^n] F(G) = sum_{j<=n} f_j [x^n] G^j.\nnoncomputable def hanna_comp {R : Type} [CommRing R] (F G : PowerSeries R) : PowerSeries R :=\n  PowerSeries.mk fun n => ∑ j ∈ Finset.range (n + 1), coeff j F * coeff n (G ^ j)\n\n-- Corollary (cor:powers): for every F ∈ ℤ[[x]], prime p, r ≥ 1, k ≥ 0,\n-- F(x)^(p^r k) ≡ F(x^p)^(p^(r-1) k) (mod p^r), and for k > 0 modulo p^(r + v_p(k)).\ndef wishpool_target_prop : Prop :=\n  ∀ F : PowerSeries ℤ, ∀ p : ℕ, p.Prime → ∀ r : ℕ, 1 ≤ r → ∀ k : ℕ,\n    (∀ n : ℕ, (p : ℤ) ^ r ∣\n      coeff n (F ^ (p ^ r * k) - (hanna_comp F (X ^ p)) ^ (p ^ (r - 1) * k))) ∧\n    (0 < k → ∀ n : ℕ, (p : ℤ) ^ (r + padicValNat p k) ∣\n      coeff n (F ^ (p ^ r * k) - (hanna_comp F (X ^ p)) ^ (p ^ (r - 1) * k)))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8220eb8703550b317c4fa6f54bfd672fecb4437b",
+  "reading": {
+    "en": {
+      "contribution": "Starting from the Frobenius congruence modulo the prime, one repeatedly uses the lifting step, stating that two series congruent modulo some power of the prime have their powers with exponent the prime congruent modulo the next higher power of the prime, to raise the exponent of the modulus, and the additional factor in the modulus, the power of the prime given by the valuation of the exponent multiplier at that prime, comes from writing the exponent multiplier as a power of the prime times a unit.",
+      "credit": "Haobo Ma and Wenlin Zhang give an elementary proof, described as a standard consequence of Pomerat–Straub (2024), Lemma 2.1 and equation (7).",
+      "motivation": "It extends the Frobenius congruence, which states that modulo a prime a series raised to that prime agrees with the series evaluated at the variable raised to that prime and which underlies Hanna's mod 3 conjecture, to arbitrary integral series and prime powers.",
+      "statement": "For every $F\\in\\mathbb Z[[x]]$, prime $p$, $r\\ge1$ and $k\\ge0$, $F(x)^{p^rk}\\equiv F(x^p)^{p^{r-1}k}\\pmod{p^r}$, meaning every coefficient of the difference is divisible by $p^r$. For $k>0$ the modulus can be strengthened to $p^{r+v_p(k)}$, where $v_p$ is the $p$-adic valuation.",
+      "title": "Prime-power Frobenius congruence for integral power series"
+    },
+    "zh": {
+      "contribution": "从模该素数的 Frobenius 同余出发，反复使用提升步骤（若两个级数模该素数的某次幂同余，则它们的该素数次幂模高一次的素数幂同余）提高模的幂次；模数中额外的因子，即以指数乘数在该素数处的赋值为次数的素数幂，来自把指数乘数写成该素数的幂乘以单位。",
+      "credit": "Haobo Ma 与 Wenlin Zhang 给出初等证明，称其为 Pomerat–Straub (2024) 引理 2.1 与公式 (7) 的标准推论。",
+      "motivation": "它把支撑 Hanna 模 3 猜想的 Frobenius 同余（模一个素数时，级数的该素数次幂等于把变量的该素数次幂代入级数）推广到任意整系数级数与素数幂。",
+      "statement": "对每个 $F\\in\\mathbb Z[[x]]$、素数 $p$、$r\\ge1$ 与 $k\\ge0$，有 $F(x)^{p^rk}\\equiv F(x^p)^{p^{r-1}k}\\pmod{p^r}$，即差的每个系数都可被 $p^r$ 整除。当 $k>0$ 时模数可加强为 $p^{r+v_p(k)}$，其中 $v_p$ 为 $p$-进赋值。",
+      "title": "整系数幂级数的素数幂 Frobenius 同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062407-DF42-PrimePowerFrobeniusCongruenceForIntegralPowerSeries",
+  "review_scope": {
+    "boundary_cases": "$k=0$: difference is $0$. $r=1$ is Frobenius.",
+    "correspondence": {
+      "conclusion": "$p^r$ divides every coefficient of $F^{p^rk}-F(x^p)^{p^{r-1}k}$; if $k>0$, $p^{r+v_p(k)}$ divides every coefficient.",
+      "correspondence": "The Lean quantifies over every F : ℤ⟦X⟧ (any constant term, matching 'every integral series F'), every prime p, every r ≥ 1 and every k : ℕ. It asserts p^r ∣ every coefficient of F^(p^r k) - F(X^p)^(p^(r-1) k), and for 0<k divisibility by p^(r + padicValNat p k), which is exactly Corollary cor:powers. `r - 1` is ℕ subtraction, but the hypothesis 1 ≤ r makes it exact; k=0 gives the difference 0, and the strengthened modulus is correctly restricted to k>0. I checked that the strengthened statement is true: with k=p^a u, the height-(r+a) case with exponent u has the same exponents p^r k and p^(r-1) k.",
+      "definitions": "$F(x^p)$ is substitution of $x^p$. $v_p(k)$ is the $p$-adic valuation. Congruence is coefficientwise divisibility in $\\mathbb Z[[x]]$.",
+      "hypotheses": "$F$ has integer coefficients, $p$ prime, $r\\ge1$.",
+      "reviewer": "site-review-yShvdq-O8MhwEEuU1CD7MMPR11qDR8fhvXF1VzMhvW0",
+      "scope": "Original curated target direct-9b649fff5114914828fd2e79 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For every $F\\in\\mathbb Z[[x]]$, prime $p$, $r\\ge1$ and $k\\ge0$, $F(x)^{p^rk}\\equiv F(x^p)^{p^{r-1}k}\\pmod{p^r}$, meaning every coefficient of the difference is divisible by $p^r$. For $k>0$ the modulus can be strengthened to $p^{r+v_p(k)}$, where $v_p$ is the $p$-adic valuation."
+    },
+    "dependencies": "Frobenius congruence; binomial lifting $U\\equiv V$ mod $p^s\\Rightarrow U^p\\equiv V^p$ mod $p^{s+1}$ (Pomerat–Straub 2024, Lemma 2.1, eq. (7)).",
+    "domains": "$F\\in\\mathbb Z[[x]]$ (arbitrary, any constant term); $p$ prime; $r\\ge1$, $k\\ge0$ naturals.",
+    "nonvacuity": "Any integral series, e.g. $F=x+x^2$, for which the paper notes the strengthened modulus is sharp.",
+    "preparer": "site-publication-8220eb8703550b317c4fa6f54bfd672fecb4437b",
+    "reviewer": "site-review-yShvdq-O8MhwEEuU1CD7MMPR11qDR8fhvXF1VzMhvW0",
+    "source_sha256": "a0fbd358ceceba57e1027f809cacd5f72809386866de4a8f4dd6daa4d6a1e1d6",
+    "target_digest": "337da98057a2219a448723c2e85348e6a4fec1d2bfd56c75f33c25e209bb3e97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 324–328",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang give an elementary proof, described as a standard consequence of Pomerat–Straub (2024), Lemma 2.1 and equation (7).",
+    "revision": "8220eb8703550b317c4fa6f54bfd672fecb4437b",
+    "sha256": "a0fbd358ceceba57e1027f809cacd5f72809386866de4a8f4dd6daa4d6a1e1d6"
+  },
+  "source_digest": "a0fbd358ceceba57e1027f809cacd5f72809386866de4a8f4dd6daa4d6a1e1d6",
+  "sources": {
+    "README.md": {
+      "sha256": "a0fbd358ceceba57e1027f809cacd5f72809386866de4a8f4dd6daa4d6a1e1d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n-- Composition F(G) of formal power series, used only for inner series G whose\n-- x^0 coefficient is zero (here G = x^p). Then [x^n] F(G) = sum_{j<=n} f_j [x^n] G^j.\nnoncomputable def hanna_comp {R : Type} [CommRing R] (F G : PowerSeries R) : PowerSeries R :=\n  PowerSeries.mk fun n => ∑ j ∈ Finset.range (n + 1), coeff j F * coeff n (G ^ j)\n\n-- Corollary (cor:powers): for every F ∈ ℤ[[x]], prime p, r ≥ 1, k ≥ 0,\n-- F(x)^(p^r k) ≡ F(x^p)^(p^(r-1) k) (mod p^r), and for k > 0 modulo p^(r + v_p(k)).\ndef wishpool_target_prop : Prop :=\n  ∀ F : PowerSeries ℤ, ∀ p : ℕ, p.Prime → ∀ r : ℕ, 1 ≤ r → ∀ k : ℕ,\n    (∀ n : ℕ, (p : ℤ) ^ r ∣\n      coeff n (F ^ (p ^ r * k) - (hanna_comp F (X ^ p)) ^ (p ^ (r - 1) * k))) ∧\n    (0 < k → ∀ n : ℕ, (p : ℤ) ^ (r + padicValNat p k) ∣\n      coeff n (F ^ (p ^ r * k) - (hanna_comp F (X ^ p)) ^ (p ^ (r - 1) * k)))\n",
+    "state": "preparing",
+    "target_digest": "337da98057a2219a448723c2e85348e6a4fec1d2bfd56c75f33c25e209bb3e97"
+  },
+  "target_id": "proposition"
+}
