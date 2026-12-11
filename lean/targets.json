@@ -24,6 +24,30 @@
           "value": "它把支撑 Hanna 模 3 猜想的 Frobenius 同余（模一个素数时，级数的该素数次幂等于把变量的该素数次幂代入级数）推广到任意整系数级数与素数幂。\n\n从模该素数的 Frobenius 同余出发，反复使用提升步骤（若两个级数模该素数的某次幂同余，则它们的该素数次幂模高一次的素数幂同余）提高模的幂次；模数中额外的因子，即以指数乘数在该素数处的赋值为次数的素数幂，来自把指数乘数写成该素数的幂乘以单位。"
         }
       },
+      "review": {
+        "boundary_cases": "$k=0$: difference is $0$. $r=1$ is Frobenius.",
+        "correspondence": {
+          "conclusion": "$p^r$ divides every coefficient of $F^{p^rk}-F(x^p)^{p^{r-1}k}$; if $k>0$, $p^{r+v_p(k)}$ divides every coefficient.",
+          "correspondence": "The Lean quantifies over every F : ℤ⟦X⟧ (any constant term, matching 'every integral series F'), every prime p, every r ≥ 1 and every k : ℕ. It asserts p^r ∣ every coefficient of F^(p^r k) - F(X^p)^(p^(r-1) k), and for 0<k divisibility by p^(r + padicValNat p k), which is exactly Corollary cor:powers. `r - 1` is ℕ subtraction, but the hypothesis 1 ≤ r makes it exact; k=0 gives the difference 0, and the strengthened modulus is correctly restricted to k>0. I checked that the strengthened statement is true: with k=p^a u, the height-(r+a) case with exponent u has the same exponents p^r k and p^(r-1) k.",
+          "definitions": "$F(x^p)$ is substitution of $x^p$. $v_p(k)$ is the $p$-adic valuation. Congruence is coefficientwise divisibility in $\\mathbb Z[[x]]$.",
+          "hypotheses": "$F$ has integer coefficients, $p$ prime, $r\\ge1$.",
+          "reviewer": "site-review-yShvdq-O8MhwEEuU1CD7MMPR11qDR8fhvXF1VzMhvW0",
+          "scope": "Original curated target direct-9b649fff5114914828fd2e79 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For every $F\\in\\mathbb Z[[x]]$, prime $p$, $r\\ge1$ and $k\\ge0$, $F(x)^{p^rk}\\equiv F(x^p)^{p^{r-1}k}\\pmod{p^r}$, meaning every coefficient of the difference is divisible by $p^r$. For $k>0$ the modulus can be strengthened to $p^{r+v_p(k)}$, where $v_p$ is the $p$-adic valuation."
+        },
+        "dependencies": "Frobenius congruence; binomial lifting $U\\equiv V$ mod $p^s\\Rightarrow U^p\\equiv V^p$ mod $p^{s+1}$ (Pomerat–Straub 2024, Lemma 2.1, eq. (7)).",
+        "domains": "$F\\in\\mathbb Z[[x]]$ (arbitrary, any constant term); $p$ prime; $r\\ge1$, $k\\ge0$ naturals.",
+        "evidence": {
+          "audit_sha256": "8925290dd2eb71eca11ca3b5832d1f928705ce71aa16dea6412c8032e11b874a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "19fc81561958150d6647208c84b2957e6e373b24f8a6ff8d1fe82b24d51d0cff"
+        },
+        "nonvacuity": "Any integral series, e.g. $F=x+x^2$, for which the paper notes the strengthened modulus is sharp.",
+        "preparer": "site-publication-8220eb8703550b317c4fa6f54bfd672fecb4437b",
+        "reviewer": "site-review-yShvdq-O8MhwEEuU1CD7MMPR11qDR8fhvXF1VzMhvW0",
+        "source_sha256": "a0fbd358ceceba57e1027f809cacd5f72809386866de4a8f4dd6daa4d6a1e1d6",
+        "target_digest": "337da98057a2219a448723c2e85348e6a4fec1d2bfd56c75f33c25e209bb3e97"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "8220eb8703550b317c4fa6f54bfd672fecb4437b",
         "sha256": "a0fbd358ceceba57e1027f809cacd5f72809386866de4a8f4dd6daa4d6a1e1d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "337da98057a2219a448723c2e85348e6a4fec1d2bfd56c75f33c25e209bb3e97"
     }
   }
